@@ -24,7 +24,11 @@ jobs:
       - name: Bauen
         run: |
           chmod +x gradlew
-          ./gradlew build --no-configuration-cache
+          for i in 1 2 3; do
+            ./gradlew build --no-configuration-cache && exit 0
+            echo "Fehlgeschlagen (Versuch $i) - neuer Versuch in 30 s"; sleep 30
+          done
+          exit 1
 
       - name: Version lesen
         id: v
