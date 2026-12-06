@@ -152,7 +152,7 @@ public final class SkyMace {
 		Inv.select(slot);
 		Rot.snap(p.getYRot(), -90f);
 		mc().gameMode.useItem(p, InteractionHand.MAIN_HAND);
-		p.swing(InteractionHand.MAIN_HAND);
+		V.swingAttack(p);
 		// Leere Hand nehmen, damit die Angriffsleiste fuer den Lunge-Stoss schon voll ist
 		carrier = Inv.emptyHotbarSlot(-1);
 		if (carrier >= 0) Inv.select(carrier);
@@ -175,7 +175,7 @@ public final class SkyMace {
 			Inv.select(slot);
 			Rot.snap(p.getYRot(), -90f);
 			mc().gameMode.useItem(p, InteractionHand.MAIN_HAND);
-			p.swing(InteractionHand.MAIN_HAND);
+			V.swingAttack(p);
 			if (carrier >= 0) Inv.select(carrier);
 			go(S.TP);
 		}

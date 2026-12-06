@@ -4,7 +4,6 @@ import de.pvpassist.meteor.mixin.GameModeAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Predicate;
@@ -68,7 +67,7 @@ public final class Inv {
 		Minecraft mc = Minecraft.getInstance();
 		if (p.containerMenu != p.inventoryMenu) return false;
 		if (!p.containerMenu.getCarried().isEmpty()) return false;
-		return mc.gui.screen() == null || mc.gui.screen() instanceof InventoryScreen;
+		return V.screen() == null || V.screen() instanceof InventoryScreen;
 	}
 
 	/** Slot-ID im Spieler-Inventar-Menue fuer einen Inventar-Index. */
@@ -76,19 +75,19 @@ public final class Inv {
 		return index < 9 ? 36 + index : index;
 	}
 
-	public static void click(int slotId, int button, ContainerInput type) {
+	public static void click(int slotId, int button, InvClick type) {
 		Minecraft mc = Minecraft.getInstance();
-		mc.gameMode.handleContainerInput(p().inventoryMenu.containerId, slotId, button, type, p());
+		V.click(p().inventoryMenu.containerId, slotId, button, type, p());
 	}
 
 	/** Tauscht Inventar-Index mit einem Hotbar-Platz (wie Taste 1-9 im Inventar). */
 	public static void swapToHotbar(int index, int hotbar) {
-		click(slotId(index), hotbar, ContainerInput.SWAP);
+		click(slotId(index), hotbar, InvClick.SWAP);
 	}
 
 	/** Legt ein Item in die Nebenhand (wie Taste F im Inventar). */
 	public static void swapToOffhand(int index) {
-		click(slotId(index), OFFHAND_BUTTON, ContainerInput.SWAP);
+		click(slotId(index), OFFHAND_BUTTON, InvClick.SWAP);
 	}
 
 	/**

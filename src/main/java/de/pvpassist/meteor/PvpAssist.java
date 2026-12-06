@@ -55,7 +55,7 @@ public final class PvpAssist {
 	@EventHandler
 	private void onRender(Render2DEvent event) {
 		Rot.frame();
-		TargetHud.render(event.graphics);
+		TargetHud.render(VMeteor.gfx(event));
 	}
 
 	private static void autoOff(Features.F f, boolean running) {
@@ -129,6 +129,6 @@ public final class PvpAssist {
 
 	public static void msg(String text) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player != null) mc.player.sendSystemMessage(Component.literal("§6[PvP-Assist] §f" + text));
+		if (mc.player != null) V.chat(Component.literal("§6[PvP-Assist] §f" + text));
 	}
 }

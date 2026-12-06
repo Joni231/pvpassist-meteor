@@ -19,7 +19,7 @@ public final class MaceHit {
 				if (a >= 0) {
 					Inv.select(a);
 					mc.gameMode.attack(p, target);
-					p.swing(InteractionHand.MAIN_HAND);
+					V.swingAttack(p);
 				}
 			}
 			int m = Inv.obtain(Kit::densityMace);
@@ -27,7 +27,7 @@ public final class MaceHit {
 			if (m >= 0) {
 				Inv.select(m);
 				mc.gameMode.attack(p, target);
-				p.swing(InteractionHand.MAIN_HAND);
+				V.swingAttack(p);
 			}
 		} finally {
 			SwordSwap.bypass = false;

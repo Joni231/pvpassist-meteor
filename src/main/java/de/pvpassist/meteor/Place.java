@@ -66,7 +66,7 @@ public final class Place {
 		int prev = Inv.selected();
 		Inv.select(slot);
 		mc().gameMode.useItemOn(p, InteractionHand.MAIN_HAND, bhr);
-		p.swing(InteractionHand.MAIN_HAND);
+		V.swingAttack(p);
 		Inv.select(prev);
 		return true;
 	}

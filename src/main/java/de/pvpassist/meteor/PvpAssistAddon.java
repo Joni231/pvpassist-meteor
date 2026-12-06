@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 
 /** PvP-Assist als Meteor-Addon: jede Funktion ist ein eigenes Modul in der Kategorie "PvP-Assist". */
 public class PvpAssistAddon extends MeteorAddon {
-	public static final Category CATEGORY = new Category("PvP-Assist", Items.MACE::getDefaultInstance);
+	public static final Category CATEGORY = VMeteor.category("PvP-Assist", Items.MACE);
 
 	@Override
 	public void onInitialize() {

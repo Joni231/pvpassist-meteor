@@ -2,7 +2,6 @@ package de.pvpassist.meteor;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -40,9 +39,9 @@ public final class TargetHud {
 		return Targets.nearest(12);
 	}
 
-	public static void render(GuiGraphicsExtractor g) {
+	public static void render(Gfx g) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!PvpAssist.enabled || !Features.on(Features.F.TARGET_HUD) || mc.player == null || mc.level == null || mc.gui.screen() != null) return;
+		if (!PvpAssist.enabled || !Features.on(Features.F.TARGET_HUD) || mc.player == null || mc.level == null || V.screen() != null) return;
 		LivingEntity t = target();
 		if (t == null) return;
 

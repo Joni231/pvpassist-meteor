@@ -6,7 +6,6 @@ import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -274,7 +273,7 @@ public final class ElytraMace {
 			Inv.select(slot);
 			mc().gameMode.useItem(p, InteractionHand.MAIN_HAND);
 		} else if (Inv.canClick()) {
-			Inv.click(6, 0, ContainerInput.QUICK_MOVE); // Slot 6 = Brust-Ruestungsplatz
+			Inv.click(6, 0, InvClick.QUICK_MOVE); // Slot 6 = Brust-Ruestungsplatz
 		}
 	}
 
@@ -283,7 +282,7 @@ public final class ElytraMace {
 		if (slot < 0) return false;
 		Inv.select(slot);
 		mc().gameMode.useItem(p, InteractionHand.MAIN_HAND);
-		p.swing(InteractionHand.MAIN_HAND);
+		V.swingAttack(p);
 		return true;
 	}
 
