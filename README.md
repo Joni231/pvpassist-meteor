@@ -1,6 +1,6 @@
 # PvP-Assist – Meteor-Addon 1.0.0
 
-Addon für **[Meteor Client](https://meteorclient.com)** auf **Minecraft 26.2 (Java Edition)**.
+Addon für **[Meteor Client](https://meteorclient.com)** auf **Minecraft 1.21.11, 26.1, 26.2 und 26.3 (Java Edition)**.
 
 Alle Funktionen von [PvP-Assist](https://github.com/Joni231/pvpassist) – aber jede als **eigenes Meteor-Modul** in der Kategorie **„PvP-Assist“**. Du schaltest sie wie jedes andere Meteor-Modul an und aus und kannst jedem Modul eine eigene Taste geben.
 
@@ -24,22 +24,35 @@ Tipp: Gib den drei Ablauf-Modulen (`elytra-mace`, `tnt-cart`, `sky-mace`) in Met
 
 ## ⬇️ Download
 
-**[Neueste Version herunterladen](https://github.com/Joni231/pvpassist-meteor/releases/latest)** – dort unter „Assets“ die `.jar`-Datei anklicken.
+Wähle deine Minecraft-Version:
+
+| Minecraft | Download |
+|---|---|
+| **26.3** | [Version 1.0.0 für 26.3](https://github.com/Joni231/pvpassist-meteor/releases/tag/v1.0.0-mc26.3) |
+| **26.2** | [Version 1.0.0 für 26.2](https://github.com/Joni231/pvpassist-meteor/releases/tag/v1.0.0-mc26.2) |
+| **26.1** | [Version 1.0.0 für 26.1](https://github.com/Joni231/pvpassist-meteor/releases/tag/v1.0.0-mc26.1) |
+| **1.21.11** | [Version 1.0.0 für 1.21.11](https://github.com/Joni231/pvpassist-meteor/releases/tag/v1.0.0-mc1.21.11) |
+
+Im Release findest du die Datei `pvpassist-meteor-1.0.0+mc….jar`.
+
+Alle Versionen: [Releases](https://github.com/Joni231/pvpassist-meteor/releases)
 
 ## Installieren
 
-1. [Fabric Loader](https://fabricmc.net/use/installer/) für Minecraft 26.2 installieren.
-2. **Meteor Client für 26.2** in den Ordner `%appdata%\.minecraft\mods` legen.
+1. [Fabric Loader](https://fabricmc.net/use/installer/) für deine Minecraft-Version installieren.
+2. **Meteor Client für deine Minecraft-Version** in den Ordner `%appdata%\.minecraft\mods` legen.
 3. Die `pvpassist-meteor-….jar` in denselben Ordner legen.
 4. Im Minecraft-Launcher das Fabric-Profil starten und im Meteor-Menü die Kategorie **PvP-Assist** öffnen.
 
-Benötigt Java 25. **Nicht zusammen** mit der normalen PvP-Assist-Mod benutzen, sonst würde alles doppelt passieren (Minecraft startet dann mit einem Hinweis).
+Benötigt Java 21 (für 1.21.11) bzw. Java 25 (für 26.x) – der Minecraft-Launcher bringt das automatisch mit. **Nicht zusammen** mit der normalen PvP-Assist-Mod benutzen, sonst würde alles doppelt passieren (Minecraft startet dann mit einem Hinweis).
 
 ## Selbst bauen
 
 ```
-gradlew.bat build
+gradlew.bat build -Pmc=26.2
 ```
+
+Statt `26.2` geht auch `1.21.11`, `26.1` oder `26.3`.
 
 Die fertige Mod liegt danach in `build/libs/`. Bei jeder Änderung auf GitHub wird sie außerdem automatisch gebaut und unter „Releases“ veröffentlicht.
 
