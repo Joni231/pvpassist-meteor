@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "de.pvpassist.meteor.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MinecraftAccessor",
+		"MinecraftMixin",
+		"GameModeAccessor",
+		"GameModeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
