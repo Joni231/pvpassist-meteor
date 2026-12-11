@@ -24,6 +24,7 @@ public final class PvpAssist {
 
 	@EventHandler
 	private void onTick(TickEvent.Post event) {
+		Updater.tick();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null || mc.gameMode == null) {
 			resetAll();
